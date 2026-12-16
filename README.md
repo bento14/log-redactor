@@ -6,7 +6,7 @@
 
 Mask API keys, email addresses and card numbers in a log, in that
 order, leaving every other byte as it was — entry for the
-[make.fun bounty](https://make.fun/c/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f),
+[make.fun bounty](https://make.fun/bounty/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f),
 where the least CPU time among exact entries wins.
 
 `main.ts` (Node.js 22, standard library only) reads the log from the
