@@ -71,5 +71,7 @@ const name = fs.readdirSync(inDir)[0];
 let s = fs.readFileSync(inDir + '/' + name, 'latin1');
 if (s.includes('k_')) s = s.replace(/(?:sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g, '[KEY]');
 if (s.includes('@')) s = redactEmails(s);
-if (/[0-9]/.test(s)) s = s.replace(/\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b/g, '[CARD]');
+// [ -] and [- ] are the same class; interleaved local benchmarks of the
+// card pass on the practice log put [ -] consistently a hair ahead.
+if (/[0-9]/.test(s)) s = s.replace(/\b\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}\b/g, '[CARD]');
 fs.writeFileSync(outDir + '/' + name.replace(/\.in$/, '.out'), s, 'latin1');
